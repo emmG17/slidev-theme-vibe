@@ -1,0 +1,51 @@
+{
+  "name": "slidev-theme-vibe",
+  "version": "1.0.0",
+  "description": "A premium dark-mode Slidev theme with glassmorphism and neon accents",
+  "type": "module",
+  "keywords": [
+    "slidev-theme",
+    "slidev",
+    "dark-mode",
+    "glassmorphism",
+    "neon",
+    "cyberpunk",
+    "presentation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "slidev": ">=0.50.0"
+  },
+  "scripts": {
+    "build": "slidev build example.md",
+    "dev": "slidev example.md --open",
+    "export": "slidev export example.md",
+    "screenshot": "slidev export example.md --format png"
+  },
+  "dependencies": {
+    "@slidev/types": "^52.11.3"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^52.11.3"
+  },
+  "slidev": {
+    "colorSchema": "dark",
+    "highlighter": "shiki",
+    "defaults": {
+      "fonts": {
+        "sans": "Space Grotesk",
+        "serif": "Space Grotesk",
+        "mono": "JetBrains Mono"
+      },
+      "themeConfig": {
+        "primary": "#00FF9D",
+        "primaryDark": "#121417",
+        "secondary": "#1E2227",
+        "accentGreen": "#00FF9D",
+        "subtleGreen": "#1B3B32"
+      }
+    }
+  }
+}

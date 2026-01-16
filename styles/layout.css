@@ -1,0 +1,584 @@
+/* ==========================================================================
+   VIBE THEME - Premium Dark Mode Slidev Theme
+   Inspired by: SpaceX Cockpit UI, high-end EV dashboards, Minimalist Cyberpunk
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties (Design Tokens)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Core Colors */
+  --vibe-primary-dark: #121417;
+  --vibe-secondary-dark: #1E2227;
+  --vibe-accent-green: #00FF9D;
+  --vibe-subtle-green: #1B3B32;
+
+  /* Typography Colors */
+  --vibe-text-primary: #FFFFFF;
+  --vibe-text-secondary: #E0E0E0;
+  --vibe-text-muted: #8A8F98;
+
+  /* Glassmorphism */
+  --vibe-glass-bg: rgba(30, 34, 39, 0.6);
+  --vibe-glass-border: rgba(0, 255, 157, 0.15);
+  --vibe-glass-blur: 10px;
+
+  /* Glow Effects */
+  --vibe-glow-sm: 0 0 10px rgba(0, 255, 157, 0.3);
+  --vibe-glow-md: 0 0 20px rgba(0, 255, 157, 0.4);
+  --vibe-glow-lg: 0 0 40px rgba(0, 255, 157, 0.5);
+
+  /* Transitions */
+  --vibe-transition-fast: 150ms ease;
+  --vibe-transition-normal: 250ms ease;
+  --vibe-transition-slow: 400ms ease;
+
+  /* Spacing */
+  --vibe-slide-padding: 3rem;
+
+  /* Slidev Theme Integration */
+  --slidev-theme-primary: var(--vibe-accent-green);
+  --slidev-theme-background: var(--vibe-primary-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Global Styles & Typography
+   -------------------------------------------------------------------------- */
+.slidev-layout {
+  background-color: var(--vibe-primary-dark);
+  color: var(--vibe-text-secondary);
+  padding: var(--vibe-slide-padding);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Headers - Wide sans-serif with cinematic tracking */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--vibe-text-primary);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 3.5rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--vibe-text-primary) 0%, var(--vibe-accent-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  font-size: 2.25rem;
+  letter-spacing: 0.03em;
+}
+
+h3 {
+  font-size: 1.5rem;
+  color: var(--vibe-accent-green);
+}
+
+/* Body text */
+p, li {
+  color: var(--vibe-text-secondary);
+  line-height: 1.7;
+  font-size: 1.125rem;
+}
+
+/* Links */
+a {
+  color: var(--vibe-accent-green);
+  text-decoration: none;
+  transition: var(--vibe-transition-fast);
+  position: relative;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--vibe-accent-green);
+  transition: width var(--vibe-transition-normal);
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+a:hover {
+  text-shadow: var(--vibe-glow-sm);
+}
+
+/* Strong/Bold text with accent */
+strong, b {
+  color: var(--vibe-text-primary);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   List Styling - Accent green color
+   -------------------------------------------------------------------------- */
+ul {
+  padding-left: 1.5rem;
+}
+
+ul > li {
+  margin-bottom: 0.5rem;
+}
+
+ul > li::marker {
+  color: var(--vibe-accent-green);
+  text-shadow: var(--vibe-glow-sm);
+}
+
+/* Ordered lists */
+ol {
+  padding-left: 1.5rem;
+}
+
+ol > li {
+  margin-bottom: 0.5rem;
+}
+
+ol > li::marker {
+  color: var(--vibe-accent-green);
+  font-weight: 600;
+  text-shadow: var(--vibe-glow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Glassmorphism Cards
+   -------------------------------------------------------------------------- */
+.glass-card,
+.slidev-layout blockquote,
+.slidev-layout .card {
+  background: var(--vibe-glass-bg);
+  backdrop-filter: blur(var(--vibe-glass-blur));
+  -webkit-backdrop-filter: blur(var(--vibe-glass-blur));
+  border: 1px solid var(--vibe-glass-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: var(--vibe-transition-normal);
+}
+
+.glass-card:hover,
+.slidev-layout blockquote:hover {
+  border-color: rgba(0, 255, 157, 0.3);
+  box-shadow: var(--vibe-glow-sm);
+}
+
+/* Blockquotes */
+blockquote {
+  margin: 1.5rem 0;
+  font-style: italic;
+  border-left: 3px solid var(--vibe-accent-green);
+  position: relative;
+}
+
+blockquote::before {
+  content: '"';
+  position: absolute;
+  top: -0.5rem;
+  left: 1rem;
+  font-size: 3rem;
+  color: var(--vibe-subtle-green);
+  font-family: Georgia, serif;
+}
+
+/* --------------------------------------------------------------------------
+   Code Blocks - Enhanced with theme colors
+   -------------------------------------------------------------------------- */
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.9em;
+}
+
+/* Inline code */
+:not(pre) > code {
+  background: var(--vibe-secondary-dark);
+  color: var(--vibe-accent-green);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--vibe-glass-border);
+}
+
+/* Code blocks */
+pre, .slidev-code {
+  background: var(--vibe-secondary-dark) !important;
+  border: 1px solid var(--vibe-glass-border);
+  border-radius: 12px;
+  padding: 1.5rem !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  overflow-x: auto;
+}
+
+.slidev-code-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Shiki code block enhancements */
+.shiki {
+  background: transparent !important;
+}
+
+/* Line numbers */
+.slidev-code .line-numbers {
+  color: var(--vibe-text-muted);
+  border-right: 1px solid var(--vibe-glass-border);
+  padding-right: 1rem;
+  margin-right: 1rem;
+}
+
+/* Highlighted lines */
+.slidev-code .line.highlighted {
+  background: rgba(0, 255, 157, 0.1);
+  border-left: 3px solid var(--vibe-accent-green);
+  margin-left: -1.5rem;
+  padding-left: calc(1.5rem - 3px);
+}
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background: var(--vibe-glass-bg);
+  backdrop-filter: blur(var(--vibe-glass-blur));
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+thead {
+  background: rgba(0, 255, 157, 0.1);
+}
+
+th {
+  color: var(--vibe-accent-green);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.875rem;
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--vibe-glass-border);
+}
+
+td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: rgba(0, 255, 157, 0.05);
+}
+
+/* Keyboard keys in tables */
+kbd {
+  background: var(--vibe-secondary-dark);
+  border: 1px solid var(--vibe-glass-border);
+  border-radius: 4px;
+  padding: 0.2em 0.5em;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  color: var(--vibe-accent-green);
+  box-shadow: 0 2px 0 var(--vibe-subtle-green);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons - Ghost style with glow
+   -------------------------------------------------------------------------- */
+button, .btn,
+[class*="slidev-icon-btn"] {
+  background: transparent;
+  border: 1px solid var(--vibe-glass-border);
+  color: var(--vibe-text-secondary);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--vibe-transition-normal);
+  font-family: inherit;
+}
+
+button:hover, .btn:hover,
+[class*="slidev-icon-btn"]:hover {
+  border-color: var(--vibe-accent-green);
+  color: var(--vibe-accent-green);
+  box-shadow: var(--vibe-glow-sm);
+}
+
+/* Primary button with glow */
+.btn-primary {
+  background: var(--vibe-accent-green);
+  color: var(--vibe-primary-dark);
+  border-color: var(--vibe-accent-green);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  box-shadow: var(--vibe-glow-md);
+  background: var(--vibe-accent-green);
+  color: var(--vibe-primary-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Cover/Title Slide Layout
+   -------------------------------------------------------------------------- */
+.slidev-layout.cover,
+.slidev-layout.intro {
+  @apply h-full grid;
+  place-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.slidev-layout.cover h1,
+.slidev-layout.intro h1 {
+  font-size: 4.5rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.slidev-layout.cover p,
+.slidev-layout.intro p {
+  font-size: 1.5rem;
+  color: var(--vibe-text-muted);
+  animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+.slidev-layout.cover h1 + p,
+.slidev-layout.intro h1 + p {
+  @apply -mt-2 opacity-70 mb-4;
+}
+
+/* Section slides */
+.slidev-layout.section h1 {
+  font-size: 3rem;
+}
+
+/* --------------------------------------------------------------------------
+   Two-Column Layout with Gradient Divider
+   -------------------------------------------------------------------------- */
+.slidev-layout.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  position: relative;
+}
+
+.slidev-layout.two-cols::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 15%;
+  height: 70%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--vibe-accent-green) 30%,
+    var(--vibe-accent-green) 70%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+/* --------------------------------------------------------------------------
+   Image Layouts
+   -------------------------------------------------------------------------- */
+.slidev-layout.image-right,
+.slidev-layout.image-left {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.slidev-layout.image-left {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* --------------------------------------------------------------------------
+   Progress Bar - Neon green at bottom
+   -------------------------------------------------------------------------- */
+.slidev-progress {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--vibe-accent-green);
+  box-shadow: var(--vibe-glow-sm);
+  z-index: 100;
+  transition: width 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation Controls - Ghost buttons on hover
+   -------------------------------------------------------------------------- */
+.slidev-controls {
+  opacity: 0;
+  transition: opacity var(--vibe-transition-normal);
+}
+
+.slidev-page:hover .slidev-controls {
+  opacity: 1;
+}
+
+.slidev-nav {
+  background: var(--vibe-glass-bg);
+  backdrop-filter: blur(var(--vibe-glass-blur));
+  border: 1px solid var(--vibe-glass-border);
+  border-radius: 8px;
+}
+
+/* Navigation arrows */
+.slidev-icon-btn {
+  color: var(--vibe-text-muted);
+  transition: var(--vibe-transition-fast);
+}
+
+.slidev-icon-btn:hover {
+  color: var(--vibe-accent-green);
+  text-shadow: var(--vibe-glow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Presenter Mode Styling
+   -------------------------------------------------------------------------- */
+.slidev-presenter-container {
+  background: var(--vibe-primary-dark);
+}
+
+.slidev-presenter-container aside {
+  background: var(--vibe-secondary-dark);
+  border-color: var(--vibe-glass-border);
+}
+
+.slidev-presenter-container .time {
+  color: var(--vibe-accent-green);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Notes panel */
+.slidev-presenter-container .notes {
+  background: var(--vibe-secondary-dark);
+  color: var(--vibe-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Slide Number
+   -------------------------------------------------------------------------- */
+.slidev-page-number {
+  color: var(--vibe-text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+}
+
+/* --------------------------------------------------------------------------
+   Animations
+   -------------------------------------------------------------------------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: var(--vibe-glow-sm);
+  }
+  50% {
+    box-shadow: var(--vibe-glow-md);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Utility class for pulsing glow */
+.glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Utility class for floating effect */
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Dark mode overrides (ensure consistency)
+   -------------------------------------------------------------------------- */
+.dark,
+html.dark {
+  --slidev-theme-background: var(--vibe-primary-dark);
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbar Styling
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vibe-primary-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vibe-subtle-green);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vibe-accent-green);
+}
+
+/* --------------------------------------------------------------------------
+   Selection Highlight
+   -------------------------------------------------------------------------- */
+::selection {
+  background: rgba(0, 255, 157, 0.3);
+  color: var(--vibe-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Horizontal Rule
+   -------------------------------------------------------------------------- */
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--vibe-accent-green) 50%,
+    transparent 100%
+  );
+  margin: 2rem 0;
+  opacity: 0.5;
+}

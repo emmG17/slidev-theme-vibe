@@ -1,0 +1,222 @@
+/* ==========================================================================
+   VIBE THEME - Code Syntax Highlighting Overrides
+   Enhances the base Shiki theme with green accents
+   ========================================================================== */
+
+/* Code block container */
+.slidev-code-wrapper {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+/* Language label */
+.slidev-code-wrapper::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--vibe-accent-green, #00FF9D);
+  background: rgba(0, 255, 157, 0.1);
+  border-bottom-left-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Shiki code block base */
+.shiki,
+.shiki code {
+  background: transparent !important;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace !important;
+}
+
+pre.shiki {
+  background: var(--vibe-secondary-dark, #1E2227) !important;
+  border: 1px solid rgba(0, 255, 157, 0.15);
+  border-radius: 12px;
+  padding: 1.5rem !important;
+  margin: 0;
+  overflow-x: auto;
+}
+
+/* Line styling */
+.shiki .line {
+  display: inline-block;
+  width: 100%;
+  padding: 0 0.5rem;
+  margin: 0 -0.5rem;
+  transition: background-color 150ms ease;
+}
+
+/* Highlighted lines */
+.shiki .line.highlighted,
+.shiki .line.vibe-highlighted {
+  background: rgba(0, 255, 157, 0.08) !important;
+  border-left: 3px solid var(--vibe-accent-green, #00FF9D);
+  padding-left: calc(0.5rem - 3px);
+  margin-left: calc(-0.5rem);
+}
+
+/* Line numbers */
+.shiki .line-number {
+  color: var(--vibe-text-muted, #8A8F98);
+  opacity: 0.5;
+  user-select: none;
+  margin-right: 1rem;
+  min-width: 1.5rem;
+  text-align: right;
+  display: inline-block;
+}
+
+/* Diff styling */
+.shiki .line.diff.add {
+  background: rgba(0, 255, 157, 0.15);
+}
+
+.shiki .line.diff.add::before {
+  content: '+';
+  color: var(--vibe-accent-green, #00FF9D);
+  position: absolute;
+  left: 0.5rem;
+}
+
+.shiki .line.diff.remove {
+  background: rgba(255, 99, 99, 0.15);
+}
+
+.shiki .line.diff.remove::before {
+  content: '-';
+  color: #ff6363;
+  position: absolute;
+  left: 0.5rem;
+}
+
+/* Focus styling for code spotlight */
+.shiki.has-focused .line:not(.focused) {
+  opacity: 0.4;
+  filter: blur(0.5px);
+  transition: all 300ms ease;
+}
+
+.shiki.has-focused:hover .line:not(.focused) {
+  opacity: 0.7;
+  filter: none;
+}
+
+.shiki .line.focused {
+  background: rgba(0, 255, 157, 0.05);
+}
+
+/* ==========================================================================
+   Syntax Token Color Overrides - Green Accent Theme
+   ========================================================================== */
+
+/* Keywords (function, const, let, return, etc.) */
+.shiki .keyword,
+.shiki [style*="color: #CB7676"],
+.shiki [style*="color: #4D9375"] {
+  color: #00FF9D !important;
+}
+
+/* Strings */
+.shiki .string,
+.shiki [style*="color: #C98A7D"] {
+  color: #7DD3A8 !important;
+}
+
+/* Comments */
+.shiki .comment,
+.shiki [style*="color: #758575"] {
+  color: #5C6370 !important;
+  font-style: italic;
+}
+
+/* Functions */
+.shiki .function,
+.shiki [style*="color: #80A665"] {
+  color: #E0E0E0 !important;
+}
+
+/* Variables and properties */
+.shiki .variable,
+.shiki .property {
+  color: #E0E0E0 !important;
+}
+
+/* Numbers */
+.shiki .number,
+.shiki [style*="color: #4C9A91"] {
+  color: #00D9FF !important;
+}
+
+/* Types and classes */
+.shiki .type,
+.shiki .class-name,
+.shiki [style*="color: #5DA994"] {
+  color: #00FF9D !important;
+  opacity: 0.9;
+}
+
+/* Punctuation */
+.shiki .punctuation {
+  color: #8A8F98 !important;
+}
+
+/* Operators */
+.shiki .operator {
+  color: #00FF9D !important;
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   Monaco Editor (Live Coding) Overrides
+   ========================================================================== */
+.monaco-editor {
+  --vscode-editor-background: var(--vibe-secondary-dark, #1E2227) !important;
+  --vscode-editorLineNumber-foreground: var(--vibe-text-muted, #8A8F98) !important;
+  --vscode-editorCursor-foreground: var(--vibe-accent-green, #00FF9D) !important;
+  --vscode-editor-selectionBackground: rgba(0, 255, 157, 0.2) !important;
+}
+
+.monaco-editor .margin {
+  background: var(--vibe-secondary-dark, #1E2227) !important;
+}
+
+.monaco-editor .scroll-decoration {
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Code Copy Button
+   ========================================================================== */
+.slidev-code-wrapper .copy-button,
+.shiki-container .copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 3rem;
+  padding: 0.25rem 0.5rem;
+  background: transparent;
+  border: 1px solid rgba(0, 255, 157, 0.2);
+  border-radius: 4px;
+  color: var(--vibe-text-muted, #8A8F98);
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 150ms ease;
+}
+
+.slidev-code-wrapper:hover .copy-button,
+.shiki-container:hover .copy {
+  opacity: 1;
+}
+
+.slidev-code-wrapper .copy-button:hover,
+.shiki-container .copy:hover {
+  border-color: var(--vibe-accent-green, #00FF9D);
+  color: var(--vibe-accent-green, #00FF9D);
+  box-shadow: 0 0 10px rgba(0, 255, 157, 0.2);
+}
