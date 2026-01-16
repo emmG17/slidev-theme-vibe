@@ -42,9 +42,7 @@ defineProps<{
 
 .image-container {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 100%;
   padding: 2rem;
   overflow: hidden;
 }
@@ -63,11 +61,12 @@ defineProps<{
 .image-container::before {
   content: '';
   position: absolute;
-  width: 80%;
-  height: 80%;
+  width: 100%;
+  height: 100%;
   background: radial-gradient(
     ellipse at center,
-    rgba(0, 255, 157, 0.1) 0%,
+    rgba(0, 255, 157, 0.4) 0%,
+    rgba(0, 255, 157, 0.15) 40%,
     transparent 70%
   );
   z-index: -1;
