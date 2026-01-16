@@ -33,7 +33,7 @@
   position: absolute;
   top: -1.5rem;
   left: 1.5rem;
-  font-size: 5rem;
+  font-size: 6rem;
   font-family: Georgia, serif;
   color: #1B3B32;
   line-height: 1;
