@@ -22,7 +22,6 @@ import VibeBackground from '../components/VibeBackground.vue'
 }
 
 .cover-content {
-  position: relative;
   z-index: 1;
   text-align: center;
   max-width: 80%;
@@ -30,7 +29,7 @@ import VibeBackground from '../components/VibeBackground.vue'
 }
 
 .cover-content :deep(h1) {
-  font-size: 4.5rem;
+  font-size: 3.5rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 1rem;
