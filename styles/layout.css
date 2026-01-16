@@ -133,7 +133,6 @@ ul > li {
 
 ul > li::marker {
   color: var(--vibe-accent-green);
-  text-shadow: var(--vibe-glow-sm);
 }
 
 /* Ordered lists */
@@ -148,7 +147,6 @@ ol > li {
 ol > li::marker {
   color: var(--vibe-accent-green);
   font-weight: 600;
-  text-shadow: var(--vibe-glow-sm);
 }
 
 /* --------------------------------------------------------------------------

@@ -110,17 +110,17 @@ Click to step through highlighted lines
 
 # Lists & Bullet Points
 
-Custom styled lists with glowing green squares.
+Custom styled lists with accent green markers.
 
 <div class="grid grid-cols-2 gap-8">
 <div>
 
 ## Unordered Lists
 
-- First level bullets are glowing squares
-- They emit a subtle neon glow
-  + Nested items use plus signs
-  + Also with glow effect
+- First level bullets use accent color
+- Clean and minimal design
+  + Nested items supported
+  + Consistent styling
 - Back to first level
 
 </div>
@@ -129,9 +129,9 @@ Custom styled lists with glowing green squares.
 ## Ordered Lists
 
 1. Numbers are accent colored
-2. With subtle glow effect
-3. Clean and minimal
-4. Easy to read
+2. Clean and minimal
+3. Easy to read
+4. Consistent with theme
 
 </div>
 </div>
@@ -154,7 +154,7 @@ Tables use glassmorphism styling with hover effects.
 |---------|--------|-------------|
 | Glassmorphism | Done | Frosted glass cards and overlays |
 | Glow Effects | Done | Subtle outer glows on interactive elements |
-| Custom Bullets | Done | Glowing green squares and plus signs |
+| Custom Bullets | Done | Accent green list markers |
 | Code Theme | Done | Green-accented syntax highlighting |
 | Animations | Done | Fade-in and float effects |
 
