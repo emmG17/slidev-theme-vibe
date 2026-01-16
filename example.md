@@ -179,32 +179,6 @@ The image-right layout places content alongside visuals.
 
 ---
 
-# Interactive Elements
-
-<div class="grid grid-cols-3 gap-6 mt-8">
-
-<div class="glass-card text-center">
-  <div class="text-4xl mb-4 text-[#00FF9D]">01</div>
-  <h3 class="text-lg font-semibold mb-2">Ghost Buttons</h3>
-  <p class="text-sm opacity-70">Appear on hover with glow</p>
-</div>
-
-<div class="glass-card text-center">
-  <div class="text-4xl mb-4 text-[#00FF9D]">02</div>
-  <h3 class="text-lg font-semibold mb-2">Progress Bar</h3>
-  <p class="text-sm opacity-70">2px neon green at bottom</p>
-</div>
-
-<div class="glass-card text-center">
-  <div class="text-4xl mb-4 text-[#00FF9D]">03</div>
-  <h3 class="text-lg font-semibold mb-2">Navigation</h3>
-  <p class="text-sm opacity-70">Minimalist hover arrows</p>
-</div>
-
-</div>
-
----
-
 # Keyboard Shortcuts
 
 Quick reference for presentation navigation.
@@ -230,7 +204,7 @@ Start building beautiful presentations with **Vibe**
   <a href="https://github.com" class="btn-ghost px-6 py-3 rounded-lg border border-[rgba(0,255,157,0.3)] hover:border-[#00FF9D] transition-all">
     GitHub
   </a>
-  <a href="https://sli.dev" class="px-6 py-3 rounded-lg bg-[#00FF9D] text-[#121417] font-semibold hover:shadow-[0_0_30px_rgba(0,255,157,0.5)] transition-all">
+  <a href="https://sli.dev" class="px-6 py-3 rounded-lg bg-[#00FF9D] text-[#121417] font-semibold hover:shadow-[0_0_30px_rgba(0,255,157,0.5)] hover:text-black! transition-all">
     Slidev Docs
   </a>
 </div>
