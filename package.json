@@ -1,7 +1,7 @@
 {
   "name": "slidev-theme-vibe",
   "version": "1.0.0",
-  "description": "A premium dark-mode Slidev theme with glassmorphism and neon accents",
+  "description": "A dark-mode Slidev theme with glassmorphism and neon accents",
   "type": "module",
   "keywords": [
     "slidev-theme",
@@ -12,7 +12,7 @@
     "cyberpunk",
     "presentation"
   ],
-  "author": "",
+  "author": "@emmG17",
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0",
