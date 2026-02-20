@@ -31,6 +31,7 @@ import VibeBackground from '../components/VibeBackground.vue'
 .cover-content :deep(h1) {
   font-size: 3.5rem;
   letter-spacing: 0.06em;
+  line-height: initial !important;
   text-transform: uppercase;
   margin-bottom: 1rem;
   background: linear-gradient(135deg, #FFFFFF 0%, #00FF9D 100%);
